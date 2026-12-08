@@ -26,8 +26,8 @@
 
 ```sh
 # Clone the repository
-git clone --recursive https://github.com/scalekit-developers/shared-ui-for-examples.git
-git clone --recursive https://github.com/scalekit-inc/scalekit-go-example.git
+git clone --recurse-submodules https://github.com/scalekit-developers/scalekit-go-example.git
+cd scalekit-go-example
 ```
 
 ```sh
@@ -38,7 +38,7 @@ go mod download
 ```sh
 
 # Update .env file with env_url, client_id and client_secret fetched from the Scalekit dashboard as below
-SCALEKIT_ENV_URL = env_url
+SCALEKIT_ENVIRONMENT_URL = env_url
 SCALEKIT_CLIENT_ID = client_id
 SCALEKIT_CLIENT_SECRET = client_secret
 ```

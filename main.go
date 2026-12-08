@@ -14,7 +14,7 @@ func main() {
 		log.Fatal("Error loading .env file")
 	}
 	mux := http.NewServeMux()
-	environmentUrl := os.Getenv("SCALEKIT_ENV_URL")
+	environmentUrl := os.Getenv("SCALEKIT_ENVIRONMENT_URL")
 	clientId := os.Getenv("SCALEKIT_CLIENT_ID")
 	clientSecret := os.Getenv("SCALEKIT_CLIENT_SECRET")
 	redirectUri := os.Getenv("AUTH_REDIRECT_URI")
