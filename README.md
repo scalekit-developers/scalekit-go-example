@@ -17,41 +17,44 @@
 </div>
 <hr />
 
-## Pre-requisites
+## Run it with your agent
 
-1. [Sign up](https://scalekit.com) for a Scalekit account.
-2. Get your `env_url`, `client_id` and `client_secret` from the Scalekit dashboard.
-
-## How to Run
-
-```sh
-# Clone the repository
+```bash
 git clone --recurse-submodules https://github.com/scalekit-developers/scalekit-go-example.git
 cd scalekit-go-example
 ```
 
-```sh
-# Install dependencies
-go mod download
+Start your coding agent (Claude Code, Codex, Cursor…) in that folder and paste:
+
+```text
+Run this example. Install Scalekit's setup skill with
+`npx skills add scalekit-inc/authstack --skill setup-saaskit`,
+then follow "How to run this example" in this folder's AGENTS.md.
 ```
 
-```sh
+Your agent asks you to paste your Scalekit API credentials into `.env` yourself, so they never pass through the chat.
 
-# Update .env file with env_url, client_id and client_secret fetched from the Scalekit dashboard as below
-SCALEKIT_ENVIRONMENT_URL = env_url
-SCALEKIT_CLIENT_ID = client_id
-SCALEKIT_CLIENT_SECRET = client_secret
-```
+**Expected result:** the app runs on http://localhost:8080. Signing in sends you to your Scalekit environment's login page; after you sign in (any `@example.com` address reaches the SSO simulator in a development environment), the app shows your profile.
 
-```sh
-# Run the server:
-go run ./...
-```
+Your agent reads [`AGENTS.md`](AGENTS.md) for the redirect URI, env vars, expected output and gotchas.
 
-```sh
-Open http://localhost:8080 with your preferred browser
+## Prerequisites
+- Go 1.25 or later.
+- A [Scalekit](https://scalekit.com) account and its development environment.
 
-```
+## Run it yourself
+1. Clone with `--recurse-submodules` as above. The UI in the `web` submodule is embedded at build time; in an existing clone, run `git submodule update --init`.
+2. In the Scalekit dashboard, add `http://localhost:8080/auth/callback` under Authentication → Redirect URLs.
+3. Copy the env file and fill in the three `SCALEKIT_` values from Developers → Settings → API Credentials:
+   ```sh
+   cp .env.example .env
+   ```
+4. Install and run:
+   ```sh
+   go mod download
+   go run .
+   ```
+5. Open http://localhost:8080 and sign in.
 
 ## API Reference
 

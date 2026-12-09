@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"github.com/scalekit-inc/scalekit-sdk-go"
+	"github.com/scalekit-inc/scalekit-sdk-go/v2"
 	"io"
 	"net/http"
 )

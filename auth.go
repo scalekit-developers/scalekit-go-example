@@ -7,7 +7,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/scalekit-inc/scalekit-sdk-go"
+	"github.com/scalekit-inc/scalekit-sdk-go/v2"
 )
 
 type UserStore struct {
@@ -73,7 +73,7 @@ func (a *Auth) CallbackHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if idpInitiatedLogin := r.URL.Query().Get("idp_initiated_login"); idpInitiatedLogin != "" {
-		claims, err := a.sc.GetIdpInitiatedLoginClaims(idpInitiatedLogin)
+		claims, err := a.sc.GetIdpInitiatedLoginClaims(r.Context(), idpInitiatedLogin)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
@@ -96,6 +96,7 @@ func (a *Auth) CallbackHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	res, err := a.sc.AuthenticateWithCode(
+		r.Context(),
 		code,
 		a.redirectUrl,
 		scalekit.AuthenticationOptions{},
@@ -104,8 +105,8 @@ func (a *Auth) CallbackHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	atc, err := a.sc.GetAccessTokenClaims(res.AccessToken)
-	itc, err := a.sc.GetAccessTokenClaims(res.IdToken)
+	atc, err := a.sc.GetAccessTokenClaims(r.Context(), res.AccessToken)
+	itc, err := a.sc.GetAccessTokenClaims(r.Context(), res.IdToken)
 	fmt.Println(atc, itc)
 	uidParts := strings.Split(res.User.Id, ";")
 	uid := uidParts[len(uidParts)-1]
