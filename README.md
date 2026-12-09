@@ -19,17 +19,15 @@
 
 ## Run it with your agent
 
-```bash
-git clone --recurse-submodules https://github.com/scalekit-developers/scalekit-go-example.git
-cd scalekit-go-example
-```
-
-Start your coding agent (Claude Code, Codex, Cursor…) in that folder and paste:
+Paste this into your coding agent (Claude Code, Codex, Cursor…). It clones the repo if you haven't:
 
 ```text
-Run this example. Install Scalekit's setup skill with
+Run the Scalekit example at https://github.com/scalekit-developers/scalekit-go-example.
+If the current folder isn't this example in a clone of that repo, run
+`git clone --recurse-submodules https://github.com/scalekit-developers/scalekit-go-example.git` and `cd scalekit-go-example`.
+Then install Scalekit's setup skill there with
 `npx skills add scalekit-inc/authstack --skill setup-saaskit`,
-then follow "How to run this example" in this folder's AGENTS.md.
+and follow "How to run this example" in that folder's AGENTS.md.
 ```
 
 Your agent asks you to paste your Scalekit API credentials into `.env` yourself, so they never pass through the chat.
