@@ -184,3 +184,7 @@ __debug_bin*
 
 .env
 tmp
+
+# Scalekit setup skill (installed by the README's agent prompt)
+.agents/
+skills-lock.json
