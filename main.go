@@ -2,7 +2,7 @@ package main
 
 import (
 	"github.com/joho/godotenv"
-	"github.com/scalekit-inc/scalekit-sdk-go"
+	"github.com/scalekit-inc/scalekit-sdk-go/v2"
 	"log"
 	"net/http"
 	"os"
